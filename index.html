@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <title>iPhone 17 Pro - Apple</title>
+    <style>
+        /* Base Styling */
+        body {
+            background-color: #000;
+            color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .text-orange {
+            color: #F56523;
+        }
+
+        /* Typography */
+        .hero-iphone {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-pro {
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 0.8;
+            margin-bottom: 0;
+            transform: scaleX(1.1);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .headline-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        /* Navigation */
+        .global-nav {
+            background-color: #161616;
+            font-size: 12px;
+            letter-spacing: -0.01em;
+            color: #c8c8c8;
+        }
+
+        .global-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(10px, 2vw, 30px);
+            height: 44px;
+        }
+
+        .global-nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .global-nav a:hover {
+            color: #fff;
+        }
+
+        /* Buttons */
+        .btn-apple {
+            background-color: #0071e3;
+            color: #fff;
+            border-radius: 980px;
+            padding: 8px 22px;
+            font-size: 15px;
+            font-weight: 400;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-apple:hover {
+            background-color: #0077ED;
+            color: #fff;
+        }
+
+        /* Grid Layouts & Cards */
+        .bg-dark-gray {
+            background-color: #161616;
+        }
+
+        .bg-light-gray {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .promo-grid-item {
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 3rem 2rem 0 2rem;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .product-subtitle {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .ecosystem-img {
+            max-width: 80%;
+            margin-top: auto;
+            margin-bottom: 2rem;
+        }
+
+        /* TV+ Row Customization (Apple Style) */
+        .tv-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+            cursor: pointer;
+        }
+        
+        .tv-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .tv-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .tv-promo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 60%;
+            pointer-events: none;
+        }
+        
+        .tv-caption-text {
+            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+            letter-spacing: -0.01em;
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        /* Utilities */
+        .pt-hero { padding-top: 6rem; }
+        .section-spacing { padding: 8rem 0; }
+        
+        .footer-text {
+            font-size: 12px;
+            color: #86868b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="global-nav d-none d-md-block">
+        <div class="container">
+            <ul>
+                <li><a href="#"><i class="bi bi-apple fs-5"></i></a></li>
+                <li><a href="#">Store</a></li>
+                <li><a href="#">Mac</a></li>
+                <li><a href="#">iPad</a></li>
+                <li><a href="#">iPhone</a></li>
+                <li><a href="#">Watch</a></li>
+                <li><a href="#">Vision</a></li>
+                <li><a href="#">AirPods</a></li>
+                <li><a href="#">TV & Home</a></li>
+                <li><a href="#">Entertainment</a></li>
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#"><i class="bi bi-search"></i></a></li>
+                <li><a href="#"><i class="bi bi-bag"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="text-center pt-hero pb-0">
+        <div class="container overflow-hidden">
+            <h2 class="text-orange hero-iphone mb-0">iPhone 17</h2>
+            <h1 class="text-orange hero-pro">PRO</h1>
+            <img src="FIRST image iphone pro.png" class="img-fluid d-block mx-auto mt-4" alt="iPhone 17 Pro Camera Bump" style="max-width: 900px; width: 100%;">
+            <div style="transform: translateY(-120%); position: relative; z-index: 10;">
+                <a href="https://share.google/YanWuF4IH4zXsABmg" target="_blank" class="btn-apple">Buy</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-spacing pt-0">
+        <div class="container" style="max-width: 1000px;">
+            <h2 class="section-title mb-4 ms-3">Get the highlights.</h2>
+            <div class="bg-dark-gray rounded-5 p-5 text-center">
+                <p class="headline-text mb-5 mx-auto" style="max-width: 500px;">Hot-forged aluminum unibody design for exceptional pro capability.</p>
+                <img src="A big Zoom Image 2.png" class="img-fluid" alt="iPhone Highlights Colors">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-spacing text-center">
+        <div class="container" style="max-width: 1000px;">
+            <h2 class="section-title mb-5">A big zoom forward.</h2>
+            <img src="HighLights Image First.png" class="img-fluid mb-5" alt="iPhone Zoom Back View">
+            
+            <div class="row justify-content-center mb-5 gx-5">
+                <div class="col-auto">
+                    <h4 class="text-orange fw-bold fs-2 mb-0">5x</h4>
+                    <small class="fw-semibold text-secondary">Optical zoom</small>
+                </div>
+                <div class="col-auto">
+                    <h4 class="text-orange fw-bold fs-2 mb-0">48MP</h4>
+                    <small class="fw-semibold text-secondary">Main camera</small>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <p class="text-secondary" style="font-size: 1.1rem; line-height: 1.5;">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-spacing pt-0">
+        <div class="container" style="max-width: 1200px;">
+            <h2 class="section-title mb-4 ms-2">Pro results down to the pixel.</h2>
+            <div class="row g-3">
+                <div class="col-md-3 col-6">
+                    <img src="1.jpg" class="img-fluid w-100 rounded-3 object-fit-cover" style="height: 400px;" alt="Gallery Image 1">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="2.jpg" class="img-fluid w-100 rounded-3 object-fit-cover" style="height: 400px;" alt="Gallery Image 2">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="3.jpg" class="img-fluid w-100 rounded-3 object-fit-cover" style="height: 400px;" alt="Gallery Image 3">
+                </div>
+                <div class="col-md-3 col-6">
+                    <img src="4.jpg" class="img-fluid w-100 rounded-3 object-fit-cover" style="height: 400px;" alt="Gallery Image 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-spacing pt-0">
+        <div class="container" style="max-width: 1000px;">
+            <div class="row mb-5">
+                <div class="col-md-5">
+                    <h2 class="section-title mb-3">Battery life.<br>All-time high.</h2>
+                    <p class="text-secondary">Even with so many advanced features, iPhone 17 Pro delivers incredible all-day battery life. So you can game, shoot, and watch longer.</p>
+                </div>
+            </div>
+            <div class="text-center position-relative">
+                <img src="All-time hing.png" class="img-fluid w-100 rounded-5" alt="Battery Life Display">
+                
+                <div class="row justify-content-start mt-4 text-start ms-2">
+                    <div class="col-auto me-4">
+                        <h5 class="text-orange fw-bold fs-2 mb-0">29 hrs</h5>
+                        <small class="text-secondary fw-semibold">video playback</small>
+                    </div>
+                    <div class="col-auto">
+                        <h5 class="text-orange fw-bold fs-2 mb-0">95 hrs</h5>
+                        <small class="text-secondary fw-semibold">audio playback</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light-gray section-spacing">
+        <div class="container text-center" style="max-width: 1000px;">
+            
+            <div class="mb-5 pb-5">
+                <h3 class="product-title">iPhone</h3>
+                <p class="product-subtitle text-secondary">Pro. Beyond.</p>
+                <img src="iphone_ultra_hd.png" class="img-fluid d-block mx-auto mt-3 mb-4" style="max-width: 700px; width: 100%;" alt="iPhones">
+                <a href="https://share.google/YanWuF4IH4zXsABmg" target="_blank" class="btn-apple mb-4">Buy</a>
+            </div>
+
+            <div class="mb-5 pb-5">
+                <h3 class="product-title">MacBook Air</h3>
+                <p class="product-subtitle text-secondary">Lean. Mean. M3 machine.</p>
+                <img src="macbook_neo_ultra_hd.png" class="img-fluid d-block mx-auto mt-3 mb-4" style="max-width: 750px; width: 100%;" alt="MacBook Air">
+                <a href="https://share.google/6zZ4H1Rj2Re88JrTu" target="_blank" class="btn-apple mb-4">Buy</a>
+            </div>
+
+            <div class="mb-5 pb-5">
+                <h3 class="product-title"><i class="bi bi-apple"></i> Watch SERIES 9</h3>
+                <p class="product-subtitle text-secondary">Smarter. Brighter. Mightier.</p>
+                <img src="watch_series11_ultra_hd.png" class="img-fluid d-block mx-auto mt-3 mb-4" style="max-width: 700px; width: 100%;" alt="Apple Watch">
+                <a href="https://www.apple.com/in/watch/" target="_blank" class="btn-apple mb-4">Buy</a>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-6">
+                    <div class="bg-black text-white promo-grid-item">
+                        <h3 class="product-title">MacBook Pro</h3>
+                        <p class="product-subtitle text-secondary">Mind-blowing. Head-turning.</p>
+                        <a href="https://share.google/6zZ4H1Rj2Re88JrTu" target="_blank" class="btn-apple mb-4">Buy</a>
+                        <img src="MacBook Pro.png" class="img-fluid ecosystem-img" alt="MacBook Pro">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-black text-white promo-grid-item">
+                        <h3 class="product-title"><i class="bi bi-apple"></i> Watch ULTRA 2</h3>
+                        <p class="product-subtitle text-secondary">Next level adventure.</p>
+                        <a href="https://www.apple.com/in/watch/" target="_blank" class="btn-apple mb-4">Buy</a>
+                        <img src="WATCH ULTRA.png" class="img-fluid ecosystem-img" alt="Apple Watch Ultra">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="promo-grid-item" style="background-color: #dceaf8; color: #000;">
+                        <h3 class="product-title">iPad Air</h3>
+                        <p class="product-subtitle text-secondary">Fresh air.</p>
+                        <a href="https://share.google/LyEPxdNyY8xSIVqvZ" target="_blank" class="btn-apple mb-4">Buy</a>
+                        <img src="iPad air.png" class="img-fluid ecosystem-img" alt="iPad Air">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-white promo-grid-item" style="color: #000;">
+                        <h3 class="product-title">AirPods Pro 2</h3>
+                        <p class="product-subtitle text-secondary">Adaptive Audio. Now playing.</p>
+                        <a href="https://share.google/va3PxGN4UBVrgMw3Q" target="_blank" class="btn-apple mb-4">Buy</a>
+                        <img src="AirPods Pro 3.png" class="img-fluid ecosystem-img" alt="AirPods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black">
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <div class="col-6 col-md-3">
+                    <div class="tv-card h-100">
+                        <img src="3.png" class="img-fluid w-100" alt="Monarch">
+                        <div class="tv-promo-overlay">
+                            <div class="tv-caption-text">
+                                <span class="fw-bold fs-5">Adventure</span><br>
+                                <span class="opacity-75" style="font-size: 0.85em;">A new threat will surface.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tv-card h-100">
+                        <img src="4.png" class="img-fluid w-100" alt="F1 Movie">
+                        <div class="tv-promo-overlay">
+                            <div class="tv-caption-text">
+                                <span class="fw-bold fs-5">Action</span><br>
+                                <span class="opacity-75" style="font-size: 0.85em;">Let's ride.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tv-card h-100">
+                        <img src="1.png" class="img-fluid w-100" alt="Hijack">
+                        <div class="tv-promo-overlay">
+                            <div class="tv-caption-text">
+                                <span class="fw-bold fs-5">Thriller</span><br>
+                                <span class="opacity-75" style="font-size: 0.85em;">Who can you trust when it's all on the line?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tv-card h-100">
+                        <img src="2.png" class="img-fluid w-100" alt="Palm Royale">
+                        <div class="tv-promo-overlay">
+                            <div class="tv-caption-text">
+                                <span class="fw-bold fs-5">Drama</span><br>
+                                <span class="opacity-75" style="font-size: 0.85em;">Happiness is a state of mind.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-light-gray py-5 border-top border-secondary-subtle">
+        <div class="container">
+            <p class="footer-text mb-4 text-center text-md-start">
+                1. Battery life claims are based on specific usage parameters. Actual results may vary.<br>
+                2. Display size is measured diagonally. The actual viewable area is less.<br>
+                3. Available space is less and varies due to many factors. A standard configuration uses approximately 12GB to 17GB of space.<br>
+                Some features may not be available for all countries or all areas.
+            </p>
+            <hr class="border-secondary-subtle">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center footer-text mt-3">
+                <p class="mb-0">Copyright © 2026 Apple Inc. All rights reserved.</p>
+                <div class="mt-2 mt-md-0 d-flex gap-3">
+                    <a href="#" class="text-decoration-none text-secondary">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-secondary">Terms of Use</a>
+                    <a href="#" class="text-decoration-none text-secondary">Sales and Refunds</a>
+                    <a href="#" class="text-decoration-none text-secondary">Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
